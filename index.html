@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ps" dir="rtl">
 <head>
@@ -8,85 +7,41 @@
 <title>Nexora Afghan Academy</title>
 <style>
 :root{--navy:#102b46;--blue:#1769aa;--gold:#e5ad45;--bg:#f3f6fa;--ink:#172536;--muted:#65758a;--line:#e2e8f0;--green:#16845b}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
-button,input,select{font:inherit}
-button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:white;font-weight:bold}
-button:disabled{opacity:.5}
-.wrap{max-width:1100px;margin:auto;padding:0 16px}
-header{background:var(--navy);color:white;padding:14px 0}
-.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-size:20px;font-weight:bold}
-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-nav button{background:transparent}
-select{padding:8px;border-radius:8px}
-.hero{background:linear-gradient(120deg,#102b46,#1b5c8e);color:white;padding:45px 0}
-.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.4}
-.hero p{color:#d9e6f2}
-.gold{background:var(--gold);color:var(--navy)}
-main{padding:25px 0 50px}
-h2{color:var(--navy)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.course,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:15px}
-.course h3{color:var(--navy)}
-.course p,.muted{color:var(--muted)}
-.course button{width:100%}
-.progress{height:8px;background:#e8edf3;border-radius:10px;overflow:hidden}
-.progress i{display:block;height:100%;background:var(--green)}
-.auth{display:flex;gap:8px;flex-wrap:wrap}
-.auth input{padding:11px;border:1px solid var(--line);border-radius:9px;min-width:180px;flex:1}
-.status{background:#eef3f8;border-radius:9px;padding:10px;margin:12px 0;font-size:14px}
-.good{background:#eaf8f0;color:#176b45}
-.bad{background:#fff0ee;color:#b42318}
-.lesson{padding:13px;border:1px solid var(--line);border-radius:10px;margin:10px 0}
-.lesson.done{background:#f0faf4;border-color:#a8d9c4}
-.modal{display:none;position:fixed;inset:0;background:#071727bb;z-index:5;align-items:center;justify-content:center;padding:12px}
-.modal.show{display:flex}
-.dialog{background:white;padding:20px;border-radius:15px;width:min(700px,100%);max-height:90vh;overflow:auto}
-.dialoghead{display:flex;justify-content:space-between;align-items:center}
-footer{background:#0b2035;color:white;padding:25px 0}
-@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.grid{grid-template-columns:1fr}.head{align-items:flex-start}nav{width:100%}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:white;font-weight:bold}button:disabled{opacity:.55;cursor:not-allowed}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}header{background:var(--navy);color:white;padding:14px 0}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:20px;font-weight:bold}nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}nav button{background:transparent}select{padding:8px;border-radius:8px}
+.hero{background:linear-gradient(120deg,#102b46,#1b5c8e);color:white;padding:42px 0}.hero h1{font-size:clamp(27px,5vw,43px);line-height:1.4}.hero p{color:#d9e6f2}.gold{background:var(--gold);color:var(--navy)}
+main{padding:25px 0 50px}h2{color:var(--navy)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.course,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:15px}.course h3{color:var(--navy)}.course p,.muted{color:var(--muted)}.course button{width:100%}.progress{height:8px;background:#e8edf3;border-radius:10px;overflow:hidden}.progress i{display:block;height:100%;background:var(--green)}
+.auth{display:flex;gap:8px;flex-wrap:wrap}.auth input{padding:11px;border:1px solid var(--line);border-radius:9px;min-width:180px;flex:1}.status{background:#eef3f8;border-radius:9px;padding:10px;margin:12px 0;font-size:14px}.good{background:#eaf8f0;color:#176b45}.bad{background:#fff0ee;color:#b42318}
+.lesson{padding:13px;border:1px solid var(--line);border-radius:10px;margin:10px 0}.lesson.done{background:#f0faf4;border-color:#a8d9c4}
+.modal{display:none;position:fixed;inset:0;background:#071727bb;z-index:5;align-items:center;justify-content:center;padding:12px}.modal.show{display:flex}.dialog{background:white;padding:20px;border-radius:15px;width:min(700px,100%);max-height:90vh;overflow:auto}.dialoghead{display:flex;justify-content:space-between;align-items:center}footer{background:#0b2035;color:white;padding:25px 0}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.grid{grid-template-columns:1fr}.head{align-items:flex-start}nav{width:100%}}
 </style>
-
-<!-- Supabase library -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-
-<header>
-<div class="wrap head">
+<header><div class="wrap head">
  <div class="brand">🟨 Nexora Afghan Academy</div>
  <nav>
   <button onclick="go('courses')" id="navCourses">کورسونه</button>
   <button onclick="go('account')" id="navAccount">زما حساب</button>
-  <select id="language" onchange="changeLanguage(this.value)">
-   <option value="ps">پښتو</option>
-   <option value="dr">دري</option>
-   <option value="en">English</option>
+  <select id="language" onchange="changeLanguage(this.value)" aria-label="Language">
+   <option value="ps">پښتو</option><option value="dr">دري</option><option value="en">English</option>
   </select>
  </nav>
-</div>
-</header>
-
-<section class="hero">
-<div class="wrap">
+</div></header>
+<section class="hero"><div class="wrap">
  <b style="color:#e5ad45">Knowledge • Skills • Future</b>
  <h1 id="heroTitle">زده‌کړه د هر افغان لپاره، هر ځای او هر وخت</h1>
  <p id="heroText">پوهه، مهارتونه او ټکنالوژي زده کړئ او خپل راتلونکی جوړ کړئ.</p>
  <button class="gold" onclick="go('courses')" id="explore">کورسونه وګورئ</button>
-</div>
-</section>
-
+</div></section>
 <main class="wrap">
-<section id="courses">
- <h2 id="coursesTitle">ټول کورسونه</h2>
+<section id="courses"><h2 id="coursesTitle">ټول کورسونه</h2>
  <input id="search" type="search" placeholder="کورس ولټوئ..." oninput="renderCourses()" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-bottom:15px">
  <div class="grid" id="courseGrid"></div>
 </section>
-
-<section class="panel" id="account">
- <h2 id="accountTitle">زما حساب او زده‌کړه</h2>
+<section class="panel" id="account"><h2 id="accountTitle">زما حساب او زده‌کړه</h2>
  <div id="progressSummary"></div>
  <div id="connectionStatus" class="status">د Supabase اړیکه ارزول کېږي...</div>
  <div class="auth">
@@ -94,217 +49,100 @@ footer{background:#0b2035;color:white;padding:25px 0}
   <input id="password" type="password" placeholder="پټنوم" autocomplete="current-password">
   <button onclick="signIn()" id="loginButton">ننوتل</button>
   <button onclick="signUp()" id="signupButton">نوی حساب</button>
-  <button onclick="signOut()" id="logoutButton" class="secondary">وتل</button>
+  <button onclick="signOut()" id="logoutButton">وتل</button>
  </div>
  <p id="authMessage" class="muted" aria-live="polite"></p>
 </section>
-
-<section class="panel">
- <h2 id="aboutTitle">زموږ په اړه</h2>
- <p id="aboutText">Nexora Afghan Academy د افغانستان د زده‌کوونکو لپاره د زده‌کړې یو څوژبیز پلیټفارم دی.</p>
-</section>
+<section class="panel"><h2 id="aboutTitle">زموږ په اړه</h2><p id="aboutText">Nexora Afghan Academy د افغانستان د زده‌کوونکو لپاره د زده‌کړې یو څوژبیز پلیټفارم دی.</p></section>
 </main>
-
-<footer>
-<div class="wrap">
- <b>Nexora Afghan Academy</b>
- <p>Knowledge • Skills • Future | علم • مهارت • راتلونکی</p>
- <small>© <span id="year"></span> Nexora Afghan Academy</small>
-</div>
-</footer>
-
-<div class="modal" id="modal" onclick="if(event.target===this)closeCourse()">
- <div class="dialog">
-  <div class="dialoghead">
-   <h2 id="modalTitle"></h2>
-   <button onclick="closeCourse()">✕</button>
-  </div>
-  <p id="modalDescription"></p>
-  <div id="lessonList"></div>
- </div>
-</div>
-
+<footer><div class="wrap"><b>Nexora Afghan Academy</b><p>Knowledge • Skills • Future | علم • مهارت • راتلونکی</p><small>© <span id="year"></span> Nexora Afghan Academy</small></div></footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeCourse()"><div class="dialog">
+ <div class="dialoghead"><h2 id="modalTitle"></h2><button onclick="closeCourse()">✕</button></div>
+ <p id="modalDescription"></p><div id="lessonList"></div>
+</div></div>
 <script>
 "use strict";
 
-/* Supabase configuration */
+/* د پروژې عامه تنظیمات؛ Secret/service_role key مه کاروئ. */
 const SUPABASE_URL = "https://vcliegamrchzirbtdryf.supabase.co";
 const SUPABASE_KEY = "sb_publishable_6B85NNipa7fvcCwc5TF9vg_Gb7tNm-O";
 const TABLE = "student_progress";
-const STORAGE = "nexora_progress_v3";
+const STORAGE = "nexora_progress_v4";
 
-/* Courses */
 const courses = [
- {id:"web",icon:"🌐",title:{ps:"د ویب‌پاڼو جوړول",dr:"طراحی وب‌سایت",en:"Web Development"},desc:{ps:"HTML، CSS او JavaScript زده کړئ.",dr:"HTML، CSS و JavaScript را بیاموزید.",en:"Learn HTML, CSS and JavaScript."},lessons:[
- {ps:"د ویب پېژندنه",dr:"آشنایی با وب",en:"Introduction to Web"},
- {ps:"HTML جوړښت",dr:"ساختار HTML",en:"HTML Structure"},
- {ps:"CSS او ډیزاین",dr:"CSS و طراحی",en:"CSS and Design"},
- {ps:"JavaScript بنسټونه",dr:"مبانی JavaScript",en:"JavaScript Basics"},
- {ps:"عملي پروژه",dr:"پروژه عملی",en:"Practical Project"}]},
- {id:"english",icon:"🗣️",title:{ps:"انګلیسي ژبه",dr:"زبان انگلیسی",en:"English Language"},desc:{ps:"د انګلیسي ژبې بنسټونه زده کړئ.",dr:"مبانی زبان انگلیسی را بیاموزید.",en:"Learn English basics."},lessons:[
- {ps:"الفبا او غږونه",dr:"الفبا و صداها",en:"Alphabet and Sounds"},
- {ps:"عامې کلمې",dr:"واژه‌های رایج",en:"Common Words"},
- {ps:"ساده جملې",dr:"جمله‌های ساده",en:"Simple Sentences"},
- {ps:"ګرامر",dr:"گرامر",en:"Grammar"},
- {ps:"خبرې اترې",dr:"مکالمه",en:"Conversation"}]},
- {id:"computer",icon:"💻",title:{ps:"د کمپیوټر بنسټونه",dr:"مبانی کمپیوتر",en:"Computer Basics"},desc:{ps:"کمپیوټر او انټرنېټ وپېژنئ.",dr:"کمپیوتر و اینترنت را بیاموزید.",en:"Learn computer and internet basics."},lessons:[
- {ps:"کمپیوټر پېژندنه",dr:"آشنایی با کمپیوتر",en:"Computer Introduction"},
- {ps:"فایلونه او فولډرونه",dr:"فایل‌ها و پوشه‌ها",en:"Files and Folders"},
- {ps:"د اسنادو جوړول",dr:"ساخت اسناد",en:"Creating Documents"},
- {ps:"انټرنېټ خوندیتوب",dr:"امنیت اینترنت",en:"Internet Safety"},
- {ps:"عملي تمرین",dr:"تمرین عملی",en:"Practical Exercise"}]},
- {id:"business",icon:"📈",title:{ps:"د سوداګرۍ بنسټونه",dr:"مبانی تجارت",en:"Business Basics"},desc:{ps:"د کوچني کاروبار اصول زده کړئ.",dr:"اصول کسب‌وکار کوچک را بیاموزید.",en:"Learn small business basics."},lessons:[
- {ps:"د سوداګرۍ مفکوره",dr:"ایده تجاری",en:"Business Idea"},
- {ps:"بازار پېژندنه",dr:"شناخت بازار",en:"Understanding Markets"},
- {ps:"سوداګریز پلان",dr:"طرح تجاری",en:"Business Plan"},
- {ps:"مالي مدیریت",dr:"مدیریت مالی",en:"Financial Management"},
- {ps:"پیرودونکي",dr:"مشتریان",en:"Customers"}]},
- {id:"ai",icon:"🤖",title:{ps:"مصنوعي ځیرکتیا",dr:"هوش مصنوعی",en:"Artificial Intelligence"},desc:{ps:"د مصنوعي ځیرکتیا بنسټونه زده کړئ.",dr:"مبانی هوش مصنوعی را بیاموزید.",en:"Learn AI fundamentals."},lessons:[
- {ps:"AI څه شی دی؟",dr:"هوش مصنوعی چیست؟",en:"What is AI?"},
- {ps:"ماشیني زده‌کړه",dr:"یادگیری ماشین",en:"Machine Learning"},
- {ps:"پرامپټ لیکل",dr:"نوشتن پرامپت",en:"Prompt Writing"},
- {ps:"AI په زده‌کړه کې",dr:"هوش مصنوعی در آموزش",en:"AI in Education"},
- {ps:"اخلاق او خوندیتوب",dr:"اخلاق و امنیت",en:"Ethics and Safety"}]},
- {id:"math",icon:"📐",title:{ps:"د ریاضي بنسټونه",dr:"مبانی ریاضی",en:"Mathematics"},desc:{ps:"شمېرې، کسرونه او سلنه زده کړئ.",dr:"اعداد، کسرها و فیصدی را بیاموزید.",en:"Learn numbers, fractions and percentages."},lessons:[
- {ps:"شمېرې او عملیات",dr:"اعداد و عملیات",en:"Numbers and Operations"},
- {ps:"کسرونه",dr:"کسرها",en:"Fractions"},
- {ps:"سلنه",dr:"فیصدی",en:"Percentages"},
- {ps:"معادلې",dr:"معادله‌ها",en:"Equations"},
- {ps:"د ستونزو حل",dr:"حل مسئله",en:"Problem Solving"}]},
- {id:"time",icon:"⏱️",title:{ps:"د وخت مدیریت",dr:"مدیریت زمان",en:"Time Management"},desc:{ps:"د وخت او موخو مدیریت زده کړئ.",dr:"مدیریت زمان و هدف‌گذاری را بیاموزید.",en:"Learn time and goal management."},lessons:[
- {ps:"موخې ټاکل",dr:"تعیین هدف",en:"Setting Goals"},
- {ps:"لومړیتوبونه",dr:"اولویت‌ها",en:"Priorities"},
- {ps:"ورځنی پلان",dr:"برنامه روزانه",en:"Daily Planning"},
- {ps:"د ځنډ مخنیوی",dr:"جلوگیری از تعویق",en:"Avoiding Delay"},
- {ps:"د پرمختګ ارزونه",dr:"ارزیابی پیشرفت",en:"Reviewing Progress"}]},
- {id:"islam",icon:"📖",title:{ps:"اسلامي زده‌کړې",dr:"آموزش اسلامی",en:"Islamic Studies"},desc:{ps:"د اسلامي زده‌کړو بنسټیز موضوعات.",dr:"موضوعات بنیادی آموزش اسلامی.",en:"Basic Islamic learning topics."},lessons:[
- {ps:"د ایمان بنسټونه",dr:"بنیادهای ایمان",en:"Foundations of Faith"},
- {ps:"عبادت او اخلاق",dr:"عبادت و اخلاق",en:"Worship and Ethics"},
- {ps:"د قرآن پېژندنه",dr:"آشنایی با قرآن",en:"Introduction to Quran"},
- {ps:"د سیرت پېژندنه",dr:"آشنایی با سیرت",en:"Introduction to Seerah"},
- {ps:"ښه چلند",dr:"رفتار نیک",en:"Good Conduct"}]}
+ {id:"web",icon:"🌐",title:{ps:"د ویب‌پاڼو جوړول",dr:"طراحی وب‌سایت",en:"Web Development"},desc:{ps:"HTML، CSS او JavaScript زده کړئ.",dr:"HTML، CSS و JavaScript را بیاموزید.",en:"Learn HTML, CSS and JavaScript."},lessons:[["د ویب پېژندنه","آشنایی با وب","Introduction to Web"],["HTML جوړښت","ساختار HTML","HTML Structure"],["CSS او ډیزاین","CSS و طراحی","CSS and Design"],["JavaScript بنسټونه","مبانی JavaScript","JavaScript Basics"],["عملي پروژه","پروژه عملی","Practical Project"]]},
+ {id:"english",icon:"🗣️",title:{ps:"انګلیسي ژبه",dr:"زبان انگلیسی",en:"English Language"},desc:{ps:"د انګلیسي ژبې بنسټونه زده کړئ.",dr:"مبانی زبان انگلیسی را بیاموزید.",en:"Learn English basics."},lessons:[["الفبا او غږونه","الفبا و صداها","Alphabet and Sounds"],["عامې کلمې","واژه‌های رایج","Common Words"],["ساده جملې","جمله‌های ساده","Simple Sentences"],["ګرامر","گرامر","Grammar"],["خبرې اترې","مکالمه","Conversation"]]},
+ {id:"computer",icon:"💻",title:{ps:"د کمپیوټر بنسټونه",dr:"مبانی کمپیوتر",en:"Computer Basics"},desc:{ps:"کمپیوټر او انټرنېټ وپېژنئ.",dr:"کمپیوتر و اینترنت را بیاموزید.",en:"Learn computer and internet basics."},lessons:[["کمپیوټر پېژندنه","آشنایی با کمپیوتر","Computer Introduction"],["فایلونه او فولډرونه","فایل‌ها و پوشه‌ها","Files and Folders"],["د اسنادو جوړول","ساخت اسناد","Creating Documents"],["انټرنېټ خوندیتوب","امنیت اینترنت","Internet Safety"],["عملي تمرین","تمرین عملی","Practical Exercise"]]},
+ {id:"business",icon:"📈",title:{ps:"د سوداګرۍ بنسټونه",dr:"مبانی تجارت",en:"Business Basics"},desc:{ps:"د کوچني کاروبار اصول زده کړئ.",dr:"اصول کسب‌وکار کوچک را بیاموزید.",en:"Learn small business basics."},lessons:[["د سوداګرۍ مفکوره","ایده تجاری","Business Idea"],["بازار پېژندنه","شناخت بازار","Understanding Markets"],["سوداګریز پلان","طرح تجاری","Business Plan"],["مالي مدیریت","مدیریت مالی","Financial Management"],["پیرودونکي","مشتریان","Customers"]]},
+ {id:"ai",icon:"🤖",title:{ps:"مصنوعي ځیرکتیا",dr:"هوش مصنوعی",en:"Artificial Intelligence"},desc:{ps:"د مصنوعي ځیرکتیا بنسټونه زده کړئ.",dr:"مبانی هوش مصنوعی را بیاموزید.",en:"Learn AI fundamentals."},lessons:[["AI څه شی دی؟","هوش مصنوعی چیست؟","What is AI?"],["ماشیني زده‌کړه","یادگیری ماشین","Machine Learning"],["پرامپټ لیکل","نوشتن پرامپت","Prompt Writing"],["AI په زده‌کړه کې","هوش مصنوعی در آموزش","AI in Education"],["اخلاق او خوندیتوب","اخلاق و امنیت","Ethics and Safety"]]},
+ {id:"math",icon:"📐",title:{ps:"د ریاضي بنسټونه",dr:"مبانی ریاضی",en:"Mathematics"},desc:{ps:"شمېرې، کسرونه او سلنه زده کړئ.",dr:"اعداد، کسرها و فیصدی را بیاموزید.",en:"Learn numbers, fractions and percentages."},lessons:[["شمېرې او عملیات","اعداد و عملیات","Numbers and Operations"],["کسرونه","کسرها","Fractions"],["سلنه","فیصدی","Percentages"],["معادلې","معادله‌ها","Equations"],["د ستونزو حل","حل مسئله","Problem Solving"]]},
+ {id:"time",icon:"⏱️",title:{ps:"د وخت مدیریت",dr:"مدیریت زمان",en:"Time Management"},desc:{ps:"د وخت او موخو مدیریت زده کړئ.",dr:"مدیریت زمان و هدف‌گذاری را بیاموزید.",en:"Learn time and goal management."},lessons:[["موخې ټاکل","تعیین هدف","Setting Goals"],["لومړیتوبونه","اولویت‌ها","Priorities"],["ورځنی پلان","برنامه روزانه","Daily Planning"],["د ځنډ مخنیوی","جلوگیری از تعویق","Avoiding Delay"],["د پرمختګ ارزونه","ارزیابی پیشرفت","Reviewing Progress"]]},
+ {id:"islam",icon:"📖",title:{ps:"اسلامي زده‌کړې",dr:"آموزش اسلامی",en:"Islamic Studies"},desc:{ps:"د اسلامي زده‌کړو بنسټیز موضوعات.",dr:"موضوعات بنیادی آموزش اسلامی.",en:"Basic Islamic learning topics."},lessons:[["د ایمان بنسټونه","بنیادهای ایمان","Foundations of Faith"],["عبادت او اخلاق","عبادت و اخلاق","Worship and Ethics"],["د قرآن پېژندنه","آشنایی با قرآن","Introduction to Quran"],["د سیرت پېژندنه","آشنایی با سیرت","Introduction to Seerah"],["ښه چلند","رفتار نیک","Good Conduct"]]}
 ];
 
 const words = {
  ps:{courses:"ټول کورسونه",account:"زما حساب او زده‌کړه",about:"زموږ په اړه",aboutText:"Nexora Afghan Academy د افغانستان د زده‌کوونکو لپاره د زده‌کړې یو څوژبیز پلیټفارم دی.",start:"کورس پیل کړئ",done:"درس بشپړ کړئ",completed:"بشپړ شوی",email:"برېښنالیک",password:"پټنوم",login:"ننوتل",signup:"نوی حساب",logout:"وتل",connected:"له Supabase سره اړیکه فعاله ده.",notConnected:"د Supabase کتابتون نه دی پورته شوی. انټرنېټ وګورئ.",signed:"حساب ته ننوتلی یې.",guest:"حساب ته ننوتلی نه یې.",progress:"ستاسو پرمختګ",points:"ټکي",lessons:"درسونه",loginOK:"په بریالیتوب ننوتل.",signupOK:"حساب جوړ شو. که تاییدي ایمیل درته راغی، تایید یې کړه.",logoutOK:"له حسابه ووتل.",missing:"برېښنالیک او لږ تر لږه ۶ توري پټنوم ولیکه.",error:"تېروتنه: ",synced:"پرمختګ له حساب سره همغږي شو.",syncError:"همغږي ناکامه شوه؛ محلي پرمختګ خوندي دی.",search:"کورس ولټوئ..."},
- dr:{courses:"همه دوره‌ها",account:"حساب و آموزش من",about:"درباره ما",aboutText:"Nexora Afghan Academy یک پلتفرم چندزبانه آموزشی برای شاگردان افغانستان است.",start:"آغاز دوره",done:"تکمیل درس",completed:"تکمیل شده",email:"ایمیل",password:"رمز عبور",login:"ورود",signup:"حساب جدید",logout:"خروج",connected:"اتصال به Supabase فعال است.",notConnected:"کتابخانه Supabase بارگذاری نشده است.",signed:"به حساب وارد شده‌اید.",guest:"وارد حساب نشده‌اید.",progress:"پیشرفت شما",points:"امتیاز",lessons:"درس‌ها",loginOK:"ورود موفق بود.",signupOK:"حساب ساخته شد. اگر ایمیل تأیید آمد، آن را تأیید کنید.",logoutOK:"خارج شدید.",missing:"ایمیل و رمز عبور حداقل ۶ حرفی وارد کنید.",error:"خطا: ",synced:"پیشرفت همگام شد.",syncError:"همگام‌سازی ناموفق بود؛ پیشرفت محلی محفوظ است.",search:"جستجوی دوره..."},
- en:{courses:"All Courses",account:"My Account and Learning",about:"About Us",aboutText:"Nexora Afghan Academy is a multilingual learning platform for students in Afghanistan.",start:"Start Course",done:"Complete Lesson",completed:"Completed",email:"Email",password:"Password",login:"Sign In",signup:"Create Account",logout:"Sign Out",connected:"Supabase connection is ready.",notConnected:"Supabase library did not load.",signed:"You are signed in.",guest:"You are signed out.",progress:"Your Progress",points:"Points",lessons:"Lessons",loginOK:"Successfully signed in.",signupOK:"Account created. Confirm your email if requested.",logoutOK:"Signed out.",missing:"Enter an email and a password of at least 6 characters.",error:"Error: ",synced:"Progress synced.",syncError:"Sync failed; local progress is safe.",search:"Search courses..."}
+ dr:{courses:"همه دوره‌ها",account:"حساب و آموزش من",about:"درباره ما",aboutText:"Nexora Afghan Academy یک پلتفرم چندزبانه آموزشی برای شاگردان افغانستان است.",start:"آغاز دوره",done:"تکمیل درس",completed:"تکمیل شده",email:"ایمیل",password:"رمز عبور",login:"ورود",signup:"حساب جدید",logout:"خروج",connected:"اتصال به Supabase فعال است.",notConnected:"کتابخانه Supabase بارگذاری نشده است. اینترنت را بررسی کنید.",signed:"به حساب وارد شده‌اید.",guest:"وارد حساب نشده‌اید.",progress:"پیشرفت شما",points:"امتیاز",lessons:"درس‌ها",loginOK:"ورود موفق بود.",signupOK:"حساب ساخته شد. اگر ایمیل تأیید آمد، آن را تأیید کنید.",logoutOK:"خارج شدید.",missing:"ایمیل و رمز عبور حداقل ۶ حرفی وارد کنید.",error:"خطا: ",synced:"پیشرفت همگام شد.",syncError:"همگام‌سازی ناموفق بود؛ پیشرفت محلی محفوظ است.",search:"جستجوی دوره..."},
+ en:{courses:"All Courses",account:"My Account and Learning",about:"About Us",aboutText:"Nexora Afghan Academy is a multilingual learning platform for students in Afghanistan.",start:"Start Course",done:"Complete Lesson",completed:"Completed",email:"Email",password:"Password",login:"Sign In",signup:"Create Account",logout:"Sign Out",connected:"Supabase connection is ready.",notConnected:"Supabase library did not load. Check your internet connection.",signed:"You are signed in.",guest:"You are signed out.",progress:"Your Progress",points:"Points",lessons:"Lessons",loginOK:"Successfully signed in.",signupOK:"Account created. Confirm your email if requested.",logoutOK:"Signed out.",missing:"Enter an email and a password of at least 6 characters.",error:"Error: ",synced:"Progress synced.",syncError:"Sync failed; local progress is safe.",search:"Search courses..."}
 };
 
-let language="ps",client=null,user=null,currentCourse=null;
-let state=readState(),syncing=false;
-
+let language="ps",client=null,user=null,currentCourse=null,syncing=false;
+let state=readState();
 function t(k){return words[language][k]||words.ps[k]||k}
-function readState(){
- try{
-  const x=JSON.parse(localStorage.getItem(STORAGE)||"{}");
-  return {done:Array.isArray(x.done)?x.done:[],points:Number(x.points)||0};
- }catch(e){return {done:[],points:0}}
-}
-function saveState(){
- localStorage.setItem(STORAGE,JSON.stringify(state));
- renderCourses();renderProgress();
-}
-function message(text,type){
- const el=document.getElementById("authMessage");
- el.textContent=text;
- el.className=type==="bad"?"status bad":type==="good"?"status good":"muted";
-}
-function status(text,type){
- const el=document.getElementById("connectionStatus");
- el.textContent=text;
- el.className="status "+(type||"");
-}
+function readState(){try{const x=JSON.parse(localStorage.getItem(STORAGE)||"{}");return{done:Array.isArray(x.done)?x.done:[],points:Number(x.points)||0}}catch(e){return{done:[],points:0}}}
+function saveState(){localStorage.setItem(STORAGE,JSON.stringify(state));renderCourses();renderProgress()}
+function message(txt,type){const el=document.getElementById("authMessage");el.textContent=txt;el.className=type==="bad"?"status bad":type==="good"?"status good":"muted"}
+function status(txt,type){const el=document.getElementById("connectionStatus");el.textContent=txt;el.className="status "+(type||"")}
 function go(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
-
 function changeLanguage(value){
  language=["ps","dr","en"].includes(value)?value:"ps";
- document.documentElement.lang=language;
- document.documentElement.dir=language==="en"?"ltr":"rtl";
- document.getElementById("coursesTitle").textContent=t("courses");
- document.getElementById("accountTitle").textContent=t("account");
- document.getElementById("aboutTitle").textContent=t("about");
- document.getElementById("aboutText").textContent=t("aboutText");
- document.getElementById("navCourses").textContent=t("courses");
- document.getElementById("navAccount").textContent=t("account");
- document.getElementById("email").placeholder=t("email");
- document.getElementById("password").placeholder=t("password");
- document.getElementById("loginButton").textContent=t("login");
- document.getElementById("signupButton").textContent=t("signup");
- document.getElementById("logoutButton").textContent=t("logout");
- document.getElementById("search").placeholder=t("search");
- renderCourses();renderProgress();
- if(currentCourse)openCourse(currentCourse);
+ document.documentElement.lang=language;document.documentElement.dir=language==="en"?"ltr":"rtl";
+ document.getElementById("coursesTitle").textContent=t("courses");document.getElementById("accountTitle").textContent=t("account");
+ document.getElementById("aboutTitle").textContent=t("about");document.getElementById("aboutText").textContent=t("aboutText");
+ document.getElementById("navCourses").textContent=t("courses");document.getElementById("navAccount").textContent=t("account");
+ document.getElementById("email").placeholder=t("email");document.getElementById("password").placeholder=t("password");
+ document.getElementById("loginButton").textContent=t("login");document.getElementById("signupButton").textContent=t("signup");
+ document.getElementById("logoutButton").textContent=t("logout");document.getElementById("search").placeholder=t("search");
+ renderCourses();renderProgress();if(currentCourse)openCourse(currentCourse);
 }
-
 function renderCourses(){
  const q=document.getElementById("search").value.toLowerCase().trim();
  const list=courses.filter(c=>(c.title[language]+" "+c.desc[language]).toLowerCase().includes(q));
  document.getElementById("courseGrid").innerHTML=list.map(c=>{
-  const count=state.done.filter(x=>x.startsWith(c.id+":")).length;
-  const pct=Math.round(count/c.lessons.length*100);
-  return `<article class="course">
-   <div style="font-size:28px">${c.icon}</div>
-   <h3>${c.title[language]}</h3><p>${c.desc[language]}</p>
-   <p>${count}/${c.lessons.length} ${t("lessons")}</p>
-   <div class="progress"><i style="width:${pct}%"></i></div><br>
-   <button onclick="openCourse('${c.id}')">${t("start")}</button>
-  </article>`;
+  const count=state.done.filter(x=>x.startsWith(c.id+":")).length,pct=Math.round(count/c.lessons.length*100);
+  return `<article class="course"><div style="font-size:28px">${c.icon}</div><h3>${c.title[language]}</h3><p>${c.desc[language]}</p><p>${count}/${c.lessons.length} ${t("lessons")}</p><div class="progress"><i style="width:${pct}%"></i></div><br><button onclick="openCourse('${c.id}')">${t("start")}</button></article>`;
  }).join("");
 }
 function renderProgress(){
- const total=courses.reduce((a,c)=>a+c.lessons.length,0);
- const percent=Math.round(state.done.length/total*100);
- document.getElementById("progressSummary").innerHTML=
- `<p>${t("progress")}: <b>${percent}%</b></p>
- <p>${t("completed")}: <b>${state.done.length}</b> / ${total}</p>
- <p>${t("points")}: <b>${state.points}</b></p>`;
+ const total=courses.reduce((a,c)=>a+c.lessons.length,0),percent=Math.round(state.done.length/total*100);
+ document.getElementById("progressSummary").innerHTML=`<p>${t("progress")}: <b>${percent}%</b></p><p>${t("completed")}: <b>${state.done.length}</b> / ${total}</p><p>${t("points")}: <b>${state.points}</b></p>`;
 }
 function openCourse(id){
- currentCourse=id;
- const c=courses.find(x=>x.id===id);if(!c)return;
+ currentCourse=id;const c=courses.find(x=>x.id===id);if(!c)return;
  document.getElementById("modalTitle").textContent=c.icon+" "+c.title[language];
  document.getElementById("modalDescription").textContent=c.desc[language];
  document.getElementById("lessonList").innerHTML=c.lessons.map((l,i)=>{
   const key=id+":"+i,done=state.done.includes(key);
-  return `<div class="lesson ${done?"done":""}">
-   <b>${i+1}. ${l[language]}</b><br>
-   <button ${done?"disabled":""} onclick="completeLesson('${key}')">${done?t("completed"):t("done")}</button>
-  </div>`;
+  return `<div class="lesson ${done?"done":""}"><b>${i+1}. ${l[["ps","dr","en"].indexOf(language)]}</b><br><button ${done?"disabled":""} onclick="completeLesson('${key}')">${done?t("completed"):t("done")}</button></div>`;
  }).join("");
  document.getElementById("modal").classList.add("show");
 }
-function closeCourse(){
- document.getElementById("modal").classList.remove("show");
- currentCourse=null;
-}
-
+function closeCourse(){document.getElementById("modal").classList.remove("show");currentCourse=null}
 async function getClient(){
  if(client)return client;
- if(!window.supabase||!window.supabase.createClient){
-  throw new Error(t("notConnected"));
- }
+ if(!window.supabase||typeof window.supabase.createClient!=="function")throw new Error(t("notConnected"));
  client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
  return client;
 }
-
 async function syncProgress(){
  if(!user||syncing||!navigator.onLine)return;
  syncing=true;
  try{
   const db=await getClient();
-  const {error}=await db.from(TABLE).upsert({
-   user_id:user.id,
-   completed_lessons:state.done,
-   points:state.points,
-   updated_at:new Date().toISOString()
-  },{onConflict:"user_id"});
-  if(error)throw error;
-  status(t("synced"),"good");
- }catch(e){
-  console.error("Sync error:",e);
-  status(t("syncError"),"bad");
- }finally{syncing=false}
+  const {error}=await db.from(TABLE).upsert({user_id:user.id,completed_lessons:state.done,points:state.points,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+  if(error)throw error;status(t("synced"),"good");
+ }catch(e){console.error("Sync error:",e);status(t("syncError")+" "+e.message,"bad")}
+ finally{syncing=false}
 }
 async function loadProgress(){
  if(!user)return;
@@ -312,88 +150,41 @@ async function loadProgress(){
   const db=await getClient();
   const {data,error}=await db.from(TABLE).select("completed_lessons,points").eq("user_id",user.id).maybeSingle();
   if(error)throw error;
-  if(data){
-   const cloud=Array.isArray(data.completed_lessons)?data.completed_lessons:[];
-   state.done=[...new Set([...state.done,...cloud])];
-   state.points=Math.max(state.points,Number(data.points)||0);
-  }
-  saveState();
-  await syncProgress();
- }catch(e){
-  console.error("Load progress:",e);
-  status(t("syncError"),"bad");
- }
+  if(data){const cloud=Array.isArray(data.completed_lessons)?data.completed_lessons:[];state.done=[...new Set([...state.done,...cloud])];state.points=Math.max(state.points,Number(data.points)||0)}
+  saveState();await syncProgress();
+ }catch(e){console.error("Load progress:",e);status(t("syncError")+" "+e.message,"bad")}
 }
 async function completeLesson(key){
  if(state.done.includes(key))return;
- state.done.push(key);state.points+=10;saveState();
- if(user)await syncProgress();
- if(currentCourse)openCourse(currentCourse);
+ state.done.push(key);state.points+=10;saveState();if(user)await syncProgress();if(currentCourse)openCourse(currentCourse);
 }
-
 async function signUp(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
+ const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;
  if(!email||password.length<6){message(t("missing"),"bad");return}
- try{
-  const db=await getClient();
-  const {data,error}=await db.auth.signUp({email,password});
-  if(error)throw error;
-  if(data.session){
-   user=data.user;
-   await loadProgress();
-  }
-  message(t("signupOK"),"good");
+ try{const db=await getClient();const {data,error}=await db.auth.signUp({email,password});if(error)throw error;
+ if(data.session){user=data.user;await loadProgress()}message(t("signupOK"),"good");
  }catch(e){message(t("error")+e.message,"bad")}
 }
 async function signIn(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
+ const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;
  if(!email||password.length<6){message(t("missing"),"bad");return}
- try{
-  const db=await getClient();
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-  if(error)throw error;
-  user=data.user;
-  message(t("loginOK"),"good");
-  status(t("signed"),"good");
-  await loadProgress();
+ try{const db=await getClient();const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
+ user=data.user;message(t("loginOK"),"good");status(t("signed"),"good");await loadProgress();
  }catch(e){message(t("error")+e.message,"bad")}
 }
 async function signOut(){
- try{
-  const db=await getClient();
-  const {error}=await db.auth.signOut();
-  if(error)throw error;
-  user=null;
-  message(t("logoutOK"),"good");
-  status(t("guest"));
- }catch(e){message(t("error")+e.message,"bad")}
+ try{const db=await getClient();const {error}=await db.auth.signOut();if(error)throw error;user=null;message(t("logoutOK"),"good");status(t("guest"))}
+ catch(e){message(t("error")+e.message,"bad")}
 }
-
 async function initialize(){
  renderCourses();renderProgress();
  try{
-  const db=await getClient();
-  status(t("connected"),"good");
-  const {data,error}=await db.auth.getSession();
-  if(error)throw error;
-  user=data.session?.user||null;
-  db.auth.onAuthStateChange((_event,session)=>{
-   user=session?.user||null;
-   if(user)loadProgress();
-   else status(t("guest"));
-  });
-  if(user){
-   status(t("signed"),"good");
-   await loadProgress();
-  }else{
-   status(t("guest"));
-  }
- }catch(e){
-  console.error("Supabase initialization:",e);
-  status(t("notConnected"),"bad");
- }
+  const db=await getClient();status(t("connected"),"good");
+  const {data,error}=await db.auth.getSession();if(error)throw error;
+  user=data.session?data.session.user:null;
+  db.auth.onAuthStateChange((_event,session)=>{user=session?session.user:null;if(user)loadProgress();else status(t("guest"))});
+  if(user){status(t("signed"),"good");await loadProgress()}else status(t("guest"));
+ }catch(e){console.error("Supabase initialization:",e);status(t("notConnected")+" "+e.message,"bad")}
 }
 document.getElementById("year").textContent=new Date().getFullYear();
 changeLanguage("ps");
